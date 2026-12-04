@@ -1,5 +1,7 @@
 name: one
-on: push
+on:
+  push:
+    paths-ignore: ["nocheck*"]
 jobs:
   probe:
     runs-on: ubuntu-latest
