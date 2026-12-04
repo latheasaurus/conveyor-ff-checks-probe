@@ -1,0 +1,10 @@
+name: four
+on:
+  workflow_dispatch:
+    inputs:
+      fail: {type: string, default: "false"}
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: '[ "${{ inputs.fail }}" != "true" ]'
