@@ -1,0 +1,13 @@
+name: two
+on:
+  push:
+    paths: ['two*', 'fail2']
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sleep 40
+          if [ -f fail2 ]; then exit 1; fi
+          true
