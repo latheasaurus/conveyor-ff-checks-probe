@@ -1,0 +1,9 @@
+name: three
+on:
+  push:
+    paths: ['ext-run']
+jobs:
+  ext:
+    runs-on: ubuntu-latest
+    steps:
+      - run: exit 1
