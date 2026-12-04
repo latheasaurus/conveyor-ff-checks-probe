@@ -1,0 +1,12 @@
+name: one
+on: push
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          if [ -f fail1 ]; then exit 1; fi
+          if [ -f flaky ] && [ "$GITHUB_RUN_ATTEMPT" = 1 ]; then exit 1; fi
+          if [ -f flaky2 ] && [ "$GITHUB_RUN_ATTEMPT" = 2 ]; then exit 1; fi
+          true
